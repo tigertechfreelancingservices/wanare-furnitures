@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Figtree:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 17%;
+
+    --primary: 24 16% 25%;
+    --primary-foreground: 0 0% 96%;
+
+    --secondary: 30 8% 16%;
+    --secondary-foreground: 0 0% 96%;
+
+    --accent: 24 33% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 30 10% 90%;
+    --muted-foreground: 24 10% 40%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 85%;
+    --input: 30 15% 85%;
+    --ring: 24 33% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom design tokens */
+    --warm-cream: 40 30% 95%;
+    --espresso: 24 16% 25%;
+    --caramel: 24 33% 50%;
+    --dark-wood: 30 8% 16%;
+    --soft-beige: 35 20% 92%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(24 16% 25%) 0%, hsl(30 8% 16%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(24 33% 50%) 0%, hsl(24 40% 40%) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(40 30% 95%) 0%, hsl(0 0% 96%) 100%);
+    
+    /* Shadows (softer for minimal design) */
+      --shadow-soft: 0 6px 18px -6px hsl(24 16% 25% / 0.06);
+      --shadow-card: 0 6px 18px -6px hsl(24 16% 25% / 0.08);
+      --shadow-elevated: 0 12px 36px -12px hsl(24 16% 25% / 0.09);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 30 8% 10%;
+    --foreground: 0 0% 96%;
+
+    --card: 30 8% 14%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 30 8% 14%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 24 33% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 10% 20%;
+    --secondary-foreground: 0 0% 96%;
+
+    --accent: 24 33% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 30 8% 20%;
+    --muted-foreground: 30 15% 60%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 8% 20%;
+    --input: 30 8% 20%;
+    --ring: 24 33% 50%;
+  }
+}
+
+@layer base {
+  /* remove global borders for cleaner minimal look */
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-2xl shadow-[var(--shadow-card)];
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/95 px-4 py-2 rounded-md font-medium transition-colors duration-200;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-accent/95 px-4 py-2 rounded-md font-medium transition-colors duration-200;
+  }
+
+  .btn-outline {
+    @apply border border-border text-foreground hover:bg-muted/30 px-4 py-2 rounded-md font-medium transition-colors duration-200;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 hover:after:w-full;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
