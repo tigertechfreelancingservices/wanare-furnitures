@@ -3,6 +3,9 @@ import Layout from "@/components/layout/Layout";
 import { Phone, Mail, MapPin, Clock, MessageCircle, Send } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
+const SHOWROOM_MAP_URL =
+  "https://www.google.com/maps/place/Wanare+Furniture+Laxminagar,+Laxminagar,+Dhanakeshwar,+Maharashtra/@18.519545,73.8557952,2493m/data=!3m1!1e3!4m5!3m4!1s0x3bd1754685648779:0x5f1c5fcc6db3530c!8m2!3d19.8930712!4d77.5710417?entry=ttu&g_ep=EgoyMDI2MDUyNy4wIKXMDSoASAFQAw%3D%3D";
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -148,9 +151,9 @@ const Contact = () => {
               <div className="bg-muted rounded-2xl h-64 flex items-center justify-center mb-8 relative overflow-hidden">
                 <div className="text-center">
                   <MapPin className="w-12 h-12 text-accent mx-auto mb-3" />
-                  <p className="text-muted-foreground font-medium">{t("googleMapLocation")}</p>
+                  <p className="text-muted-foreground font-medium">{t("addressShort")}</p>
                   <a
-                    href="https://maps.google.com"
+                    href={SHOWROOM_MAP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-accent text-sm hover:underline mt-2 inline-block"
@@ -169,10 +172,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-heading font-semibold text-foreground mb-1">Address</h4>
-                    <p className="text-muted-foreground">
-                      123 Furniture Market, Main Road,<br />
-                      Mumbai, Maharashtra 400001
-                    </p>
+                    <p className="text-muted-foreground">{t("addressShort")}</p>
                   </div>
                 </div>
 

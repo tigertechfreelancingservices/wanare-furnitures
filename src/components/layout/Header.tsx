@@ -149,7 +149,7 @@ function LanguageToggle() {
         aria-label="Toggle language"
         className="px-3 py-1 rounded-md border border-border text-sm"
       >
-        {lang === "en" ? "EN" : "MR"}
+        {lang === "en" ? "मराठी" : "ENGLISH"}
       </button>
     </div>
   );

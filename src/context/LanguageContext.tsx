@@ -30,8 +30,6 @@ const translations: Translations = {
   ourGallery: { en: "Our Gallery", mr: "आमची गॅलरी" },
   browseGallery: { en: "Browse our collection of beautifully designed spaces and real customer installations.", mr: "आमच्या सुंदर डिझाईन्स आणि ग्राहकांनी तयार केलेल्या आकर्षक जागांची एक झलक पहा." },
   discussProject: { en: "Discuss Your Project on WhatsApp", mr: "आपला प्रोजेक्ट व्हॉट्सअॅपवर चर्चा करा" },
-  visitShowroom: { en: "Visit Our Showroom", mr: "आमच्या शोरूमला भेट द्या" },
-
   // Contact
   contactUsTitle: { en: "Contact Us", mr: "आमच्याशी संपर्क साधा" },
   contactHero: { en: "Visit our showroom, give us a call, or send us a message. We're here to help you find the perfect solutions.", mr: "आमच्या शोरूमला भेट द्या, आम्हाला कॉल करा किंवा संदेश पाठवा. योग्य उपाय शोधण्यात आम्ही आपल्याला मदत करू." },
@@ -81,7 +79,6 @@ const translations: Translations = {
   featuredProducts: { en: "Featured Products", mr: "वैशिष्ट्यीकृत प्रॉडक्ट्स" },
   viewAllProducts: { en: "View All Products", mr: "सर्व प्रॉडक्ट्स पाहा" },
   productImageLabel: { en: "Product Image", mr: "प्रॉडक्ट इमेज" },
-  whatsapp: { en: "WhatsApp", mr: "व्हॉट्सअॅप" },
   addedToCart: { en: "Added to cart", mr: "कार्टमध्ये जोडले" },
 
   // Home - RoomSolutions
@@ -124,15 +121,6 @@ const translations: Translations = {
   latestTechnology: { en: "Latest Technology", mr: "नवीनतम तंत्रज्ञान" },
   topBrands: { en: "Top Brands", mr: "टॉप ब्रँड" },
   warrantySupport: { en: "Warranty Support", mr: "वॉरंटी समर्थन" },
-  customDesigns: { en: "Custom Designs", mr: "सानुकूल डिझाइन्स" },
-  qualityMaterials: { en: "Quality Materials", mr: "गुणवत्ता साहित्य" },
-  expertCraftsmanship: { en: "Expert Craftsmanship", mr: "तज्ञ हस्तकला" },
-  trustedBrands: { en: "Trusted Brands", mr: "विश्वासार्ह ब्रँड" },
-  wideSelection: { en: "Wide Selection", mr: "विस्तृत निवड" },
-  bestPrices: { en: "Best Prices", mr: "सर्वोत्तम किंमती" },
-  latestTechnology: { en: "Latest Technology", mr: "नवीनतम तंत्रज्ञान" },
-  topBrands: { en: "Top Brands", mr: "टॉप ब्रँड" },
-  warrantySupport: { en: "Warranty Support", mr: "वॉरंटी समर्थन" },
 
   // Home - WhyChooseUs
   whyChooseUsBadge: { en: "Why Choose Us", mr: "आम्हाला का निवडा" },
@@ -159,7 +147,7 @@ const translations: Translations = {
   visitUsBadge: { en: "Visit Us", mr: "आम्हाला भेट द्या" },
   comeToShowroom: { en: "Come to Our Showroom", mr: "आमच्या शोरूमला या" },
   contactPreviewPara: { en: "Experience our products in person. Our expert team is ready to help you find the perfect solutions for your home or office.", mr: "व्यक्तिगतरीत्या आमची उत्पादने अनुभव करा. आमची तज्ञ टीम आपल्याला आपल्या घर किंवा कार्यालयासाठी योग्य उपाय शोधण्यात मदत करण्यास तयार आहे." },
-  addressShort: { en: "123 Furniture Market, Main Road, Mumbai, Maharashtra 400001", mr: "123 फर्निचर मार्केट, मेन रोड, मुंबई, महाराष्ट्र 400001" },
+  addressShort: { en: "Wanare Furniture, Laxminagar, Dhanakeshwar, Pusad, Maharashtra - 445215", mr: "Wanare Furniture, Laxminagar, Dhanakeshwar, Pusad, Maharashtra - 445215" },
   addressLabel: { en: "Address", mr: "पत्ता" },
   phoneLabel: { en: "Phone", mr: "फोन" },
   workingHoursLabel: { en: "Working Hours", mr: "कार्य वेळ" },

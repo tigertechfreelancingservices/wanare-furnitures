@@ -1,10 +1,10 @@
 import { useState } from "react";
 import Layout from "@/components/layout/Layout";
 import { MessageCircle, MapPin, X } from "lucide-react";
-import livingImage from "@/assets/room-living.jpg";
-import bedroomImage from "@/assets/room-bedroom.jpg";
-import kitchenImage from "@/assets/room-kitchen.jpg";
-import officeImage from "@/assets/room-office.jpg";
+import livingImage from "../../public/assets/Website Images/showcase/tvshowcase1.jpeg";
+import bedroomImage from "../../public/assets/Website Images/bedroomset/bd1.png";
+import kitchenImage from "../../public/assets/Website Images/12f3513a4465755cfeb1f5deafece480.png";
+import officeImage from "../../public/assets/Website Images/office furniture/ot1.png";
 
 const galleryItems = [
   { id: 1, title: "Modern Living Room Setup", room: "Living Room", image: livingImage, isCustomer: false },

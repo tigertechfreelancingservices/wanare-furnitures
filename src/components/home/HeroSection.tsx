@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
-import heroImage from "@/assets/hero-showroom.jpg";
+import heroImage from "@/assets/hero-showroom.webp";
 import { useLanguage } from "@/context/LanguageContext";
 
 const HeroSection = () => {

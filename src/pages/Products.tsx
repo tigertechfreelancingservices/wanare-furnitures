@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import { MessageCircle, ArrowRight } from "lucide-react";
-import supabase, { getPublicUrl, isSupabaseConfigured } from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import productImages from "@/data/productsImages.json";
 
 type GalleryItem = {
   folder: string;
@@ -19,33 +19,24 @@ type GalleryGroup = {
   items: GalleryItem[];
 };
 
+type ProductImages = Record<string, string[]>;
+
 const PRICE_BY_FOLDER: Record<string, string> = {
   bedroomset: "₹42,000",
   palang: "₹42,000",
-  sofas: "₹48,000",
+  sofa: "₹48,000",
   almari: "₹35,000",
   dressing: "₹35,000",
-  chairs: "₹28,000",
   showcase: "₹18,000",
   "office furniture": "₹22,000",
+  studytable: "₹16,000",
   mandir: "Contact for price",
   dice: "Contact for price",
   "airport furniture": "Contact for price",
 };
 
-const CATEGORY_FOLDERS = [
-  "airport furniture",
-  "almari",
-  "bedroomset",
-  "chairs",
-  "dice",
-  "dressing",
-  "mandir",
-  "office furniture",
-  "palang",
-  "showcase",
-  "sofas",
-];
+const PRODUCT_IMAGE_GROUPS = productImages as ProductImages;
+const CATEGORY_FOLDERS = Object.keys(PRODUCT_IMAGE_GROUPS).filter((folder) => folder !== "root");
 
 const WHATSAPP_NUMBER = "919607169071";
 const ALL_CATEGORY_TABS = ["all", ...CATEGORY_FOLDERS, "root"];
@@ -58,114 +49,30 @@ const humanize = (value: string) =>
     .trim()
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
-const isImageFile = (name: string) => /\.(png|jpe?g|webp|gif|avif)$/i.test(name);
-
 const getFileName = (path: string) => path.split("/").pop() || path;
 
+const buildPublicImagePath = (folder: string, filePath: string) =>
+  folder === "root" ? `/assets/Website Images/${filePath}` : `/assets/Website Images/${folder}/${filePath}`;
+
 const Products = () => {
-  const [groups, setGroups] = useState<GalleryGroup[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [groups] = useState<GalleryGroup[]>(() =>
+    Object.entries(PRODUCT_IMAGE_GROUPS).map(([folder, files]) => ({
+      folder,
+      items: files.map((filePath, index) => {
+        const fileName = getFileName(filePath);
+        const title = humanize(fileName);
+
+        return {
+          folder,
+          fileName,
+          title: /^\d+$/.test(title) ? `${folder === "root" ? "Image" : humanize(folder)} ${index + 1}` : title,
+          price: PRICE_BY_FOLDER[folder.toLowerCase()] || "Price on request",
+          imageUrl: buildPublicImagePath(folder, filePath),
+        } as GalleryItem;
+      }),
+    }))
+  );
   const [selectedCategory, setSelectedCategory] = useState("all");
-
-  useEffect(() => {
-    let mounted = true;
-
-    const loadGallery = async () => {
-      const bucket = (import.meta.env.VITE_SUPABASE_BUCKET_NAME as string | undefined)?.trim();
-
-      if (!isSupabaseConfigured || !supabase || !bucket) {
-        if (mounted) {
-          setError("Supabase is not configured. Check your .env values.");
-          setLoading(false);
-        }
-        return;
-      }
-
-      try {
-        const galleryGroups: GalleryGroup[] = [];
-        const debugMessages: string[] = [];
-
-        for (const folder of CATEGORY_FOLDERS) {
-          const { data: files, error: folderError } = await supabase.storage.from(bucket).list(folder, {
-            limit: 100,
-            sortBy: { column: "name", order: "asc" },
-          });
-
-          if (folderError) {
-            debugMessages.push(`${folder}: ${folderError.message}`);
-            continue;
-          }
-
-          const items = (files ?? [])
-            .filter((file) => isImageFile(file.name))
-            .map((file, index) => {
-              const title = humanize(file.name);
-
-              return {
-                folder,
-                fileName: file.name,
-                title: /^\d+$/.test(title) ? `${humanize(folder)} ${index + 1}` : title,
-                price: PRICE_BY_FOLDER[folder.toLowerCase()] || "Price on request",
-                imageUrl: getPublicUrl(`${folder}/${file.name}`) || "",
-              } as GalleryItem;
-            });
-
-          if (items.length > 0) {
-            galleryGroups.push({ folder, items });
-          }
-        }
-
-        if (galleryGroups.length === 0) {
-          const { data: rootItems, error: rootError } = await supabase.storage.from(bucket).list("", {
-            limit: 100,
-            sortBy: { column: "name", order: "asc" },
-          });
-
-          if (rootError) {
-            debugMessages.push(`root: ${rootError.message}`);
-          }
-
-          const rootImages = (rootItems ?? [])
-            .filter((file) => isImageFile(file.name))
-            .map((file, index) => ({
-              folder: "root",
-              fileName: file.name,
-              title: /^\d+$/.test(humanize(file.name)) ? `Image ${index + 1}` : humanize(file.name),
-              price: "Price on request",
-              imageUrl: getPublicUrl(file.name) || "",
-            } as GalleryItem));
-
-          if (rootImages.length > 0) {
-            galleryGroups.push({ folder: "root", items: rootImages });
-          }
-        }
-
-        if (mounted) {
-          setGroups(galleryGroups);
-          setError(
-            galleryGroups.length
-              ? null
-              : debugMessages.length
-                ? `No images found. Storage errors: ${debugMessages.join(" | ")}`
-                : "No images found in the bucket or folders are empty."
-          );
-          setLoading(false);
-        }
-      } catch (err) {
-        if (mounted) {
-          setError("Could not load images from Supabase Storage.");
-          setLoading(false);
-        }
-      }
-    };
-
-    loadGallery();
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const totalImages = useMemo(
     () => groups.reduce((count, group) => count + group.items.length, 0),
@@ -182,7 +89,7 @@ const Products = () => {
     [visibleGroups]
   );
 
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <Layout>
@@ -204,7 +111,7 @@ const Products = () => {
                     value={tab}
                     className="rounded-full border border-border px-4 py-2 text-sm font-medium capitalize data-[state=active]:bg-accent data-[state=active]:text-accent-foreground"
                   >
-                    {tab === "all" ? "All" : humanize(tab)}
+                    {tab === "all" ? "All" : tab === "root" ? "Ungrouped" : humanize(tab)}
                   </TabsTrigger>
                 ))}
               </TabsList>
@@ -223,14 +130,13 @@ const Products = () => {
             </Link>
           </div>
 
-          {loading && <p className="text-muted-foreground">{t("loadingImages")}</p>}
-          {error && <p className="text-destructive mb-6">{error}</p>}
-
           <div className="space-y-12">
             {visibleGroups.map((group) => (
               <div key={group.folder}>
                 <div className="mb-4 flex items-end justify-between gap-4 flex-wrap">
-                  <h3 className="font-heading text-xl font-semibold capitalize">{group.folder}</h3>
+                  <h3 className="font-heading text-xl font-semibold capitalize">
+                    {group.folder === "root" ? "Ungrouped" : humanize(group.folder)}
+                  </h3>
                   <span className="text-sm text-muted-foreground">{group.items.length} items</span>
                 </div>
 
@@ -253,19 +159,25 @@ const Products = () => {
                             <div className="text-sm font-medium truncate">{item.title}</div>
                             <div className="text-sm font-semibold ml-2 whitespace-nowrap">{item.price}</div>
                           </div>
-                          <div className="text-xs text-white/80 mt-1">{humanize(group.folder)}</div>
+                          <div className="text-xs text-white/80 mt-1">
+                            {group.folder === "root" ? "Ungrouped" : humanize(group.folder)}
+                          </div>
                         </div>
                       </div>
 
                       <div className="p-3">
                         <a
-                          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello, I would like to inquire about "${item.title}" from the "${group.folder}" category. Please share more details regarding this product, including specifications, availability, and any additional information. The listed price is ${item.price}. Thank you.`)}`}
+                          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                            lang === "mr"
+                              ? `नमस्कार, मला "${item.title}" ("${humanize(group.folder)}") वर्गातील उत्पादनाबद्दल चौकशी करायची आहे. कृपया या उत्पादनाचे तपशील (विशेषतः स्पेसिफिकेशन्स, उपलब्धता आणि इतर माहिती) शेअर करा. सूचीबद्ध किंमत ${item.price} आहे. धन्यवाद.`
+                              : `Hello, I would like to inquire about "${item.title}" from the "${humanize(group.folder)}" category. Please share more details regarding this product, including specifications, availability, and any additional information. The listed price is ${item.price}. Thank you.`
+                          )}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] text-white py-2 rounded-md font-medium text-sm hover:bg-[#20BD5A] transition-colors"
                         >
                           <MessageCircle className="w-4 h-4" />
-                          WhatsApp
+                          {t("whatsapp")}
                         </a>
                       </div>
                     </div>
